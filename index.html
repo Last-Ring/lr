@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="lr-loader-active" lang="ko">
+<html lang="ko">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -25205,235 +25205,6 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 
-<style id="lr-entry-loader-style">
-/* =========================================================
-   LAST RING — ENTRY LOADER DEMO
-   ========================================================= */
-html.lr-loader-active,
-body.lr-loading {
-  overflow: hidden;
-}
-
-#lr-entry-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483647;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 44%, rgba(123, 91, 190, .10) 0%, rgba(123, 91, 190, .035) 28%, transparent 58%),
-    linear-gradient(180deg, #0d0d16 0%, #0a0b11 100%);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .95s cubic-bezier(.22,.61,.36,1), visibility .95s linear;
-}
-
-#lr-entry-loader::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .34;
-  background-image:
-    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.014) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: radial-gradient(circle at center, #000 12%, transparent 74%);
-}
-
-#lr-entry-loader::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(180deg, transparent, rgba(145,103,224,.13), transparent);
-  opacity: .55;
-}
-
-.lr-entry-shell {
-  position: relative;
-  width: min(420px, calc(100vw - 48px));
-  padding: 32px 32px 27px;
-  box-sizing: border-box;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,.075);
-  border-left: 2px solid rgba(148,105,224,.82);
-  background: rgba(16,17,23,.56);
-  box-shadow: 0 26px 80px rgba(0,0,0,.34);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transform: translateY(8px);
-  opacity: 0;
-  animation: lrLoaderEnter .72s .08s cubic-bezier(.2,.75,.25,1) forwards;
-}
-
-.lr-entry-kicker {
-  margin: 0 0 14px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: .28em;
-  color: rgba(157,131,211,.82);
-}
-
-.lr-entry-title {
-  margin: 0;
-  font-size: clamp(26px, 5vw, 36px);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -.035em;
-  color: #e9e7e2;
-  text-shadow: 0 0 28px rgba(132,92,201,.10);
-}
-
-.lr-entry-subtitle {
-  margin-top: 9px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .17em;
-  color: rgba(219,217,214,.36);
-}
-
-.lr-entry-track {
-  position: relative;
-  height: 1px;
-  margin: 29px 0 13px;
-  overflow: hidden;
-  background: rgba(255,255,255,.075);
-}
-
-.lr-entry-track::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 -38%;
-  width: 38%;
-  background: linear-gradient(90deg, transparent, rgba(160,116,232,.92), rgba(205,176,112,.58), transparent);
-  animation: lrLoaderScan 1.15s ease-in-out infinite;
-}
-
-.lr-entry-status {
-  min-height: 15px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: .19em;
-  color: rgba(194,190,200,.48);
-  transition: color .25s ease, opacity .25s ease, letter-spacing .25s ease;
-}
-
-#lr-entry-loader.is-granted .lr-entry-status {
-  color: rgba(203,174,111,.88);
-  letter-spacing: .23em;
-}
-
-#lr-entry-loader.is-granted .lr-entry-track::before {
-  left: 0;
-  width: 100%;
-  animation: none;
-  background: linear-gradient(90deg, rgba(145,102,218,.18), rgba(192,159,93,.8), rgba(145,102,218,.18));
-  transition: width .35s ease;
-}
-
-#lr-entry-loader.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-#lr-entry-loader.is-leaving .lr-entry-shell {
-  transform: translateY(-5px) scale(.995);
-  opacity: .75;
-  transition: transform .75s ease, opacity .75s ease;
-}
-
-@keyframes lrLoaderEnter {
-  to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes lrLoaderScan {
-  from { left: -38%; }
-  to { left: 100%; }
-}
-
-@media (max-width: 520px) {
-  .lr-entry-shell {
-    width: calc(100vw - 32px);
-    padding: 36px 24px 29px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lr-entry-shell,
-  .lr-entry-track::before {
-    animation: none !important;
-  }
-  .lr-entry-shell {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.lr-entry-quote {
-  margin: 15px auto 0;
-  max-width: 320px;
-  min-height: 22px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.7;
-  transition: opacity .42s ease, transform .42s ease;
-  letter-spacing: -.01em;
-  color: rgba(225,222,217,.62);
-}
-
-.lr-entry-progress-row {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-top: 20px;
-}
-
-.lr-entry-track {
-  position: relative;
-  flex: 1;
-  height: 2px;
-  margin: 0;
-  overflow: hidden;
-  background: rgba(255,255,255,.075);
-}
-
-.lr-entry-track::before { display:none; }
-
-.lr-entry-track-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(137,95,218,.92), rgba(196,164,99,.92));
-  box-shadow: 0 0 12px rgba(145,103,224,.28);
-  transition: width .18s cubic-bezier(.22,.61,.36,1);
-}
-
-.lr-entry-percent {
-  flex: 0 0 38px;
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: rgba(208,203,211,.58);
-}
-
-.lr-entry-status { margin-top: 11px; text-align:left; }
-#lr-entry-loader.is-granted .lr-entry-track-fill { width:100% !important; }
-
-</style>
-
 <style>
 .character-detail-name .character-detail-meta{
   font-size: calc(.5em + 2px);
@@ -27630,20 +27401,8 @@ html body .sanctuary-character-detail .character-detail-quote::before{color:#9bb
 #tab-world .sanctuary-world-chapter .world-kicker{color:#a4c9e8}
 </style>
 </head>
-<body class="lr-loading">
-<div id="lr-entry-loader" role="status" aria-live="polite" aria-label="LAST RING 페이지 로딩 중">
-  <div class="lr-entry-shell">
-    <div class="lr-entry-kicker">LAST RING</div>
-    <h1 class="lr-entry-title">ORBiS ARCHIVE</h1>
-    <div class="lr-entry-subtitle">SURVIVAL ZONE ARCHIVE SYSTEM</div>
-    <p class="lr-entry-quote" id="lr-entry-quote">끝난 세계에도, 기록은 남는다.</p>
-    <div class="lr-entry-progress-row" aria-label="페이지 로딩 진행률">
-      <div class="lr-entry-track" aria-hidden="true"><div class="lr-entry-track-fill" id="lr-entry-track-fill"></div></div>
-      <div class="lr-entry-percent" id="lr-entry-percent">0%</div>
-    </div>
-    <div class="lr-entry-status" id="lr-entry-status">CONNECTING...</div>
-  </div>
-</div>
+<body>
+
 <div aria-hidden="true" class="shooting-stars"><span class="shooting-star star-a"></span><span class="shooting-star star-b"></span><span class="shooting-star star-c"></span></div>
 <section class="hero">
 <div class="rings-wrap">
@@ -28521,6 +28280,13 @@ html body .sanctuary-character-detail .character-detail-quote::before{color:#9bb
 <div class="acc-body-inner">
 <div class="faction-desc faction-lead-desc"><span class="faction-lead-mark">◇</span>칼을 드러내기보다 그림자 속에서 판세를 움직이는 암행·정보 길드. 정찰과 잠입, 추적과 거래로 오르비스 곳곳의 비밀을 좇으며, 때로는 중앙연합의 의뢰를 받아 어둠 속에서 자라난 범죄의 뿌리를 소리 없이 끊어낸다. 길드원의 이름과 얼굴 대부분은 베일에 가려져 있고, 그들의 흔적은 술집과 상점, 오래된 유적에 숨은 은신처를 따라 전역으로 이어진다.</div>
 <div class="place-card">
+<div class="place-image"><img alt="월영산" src="img/bg/36.png"/></div>
+<div class="place-info">
+<div class="place-title">◇ 월영산</div>
+<div class="place-desc">천명천관의 울창한 대숲과 겹겹의 능선 사이로 안개가 내려앉는 산. 산기슭에는 약초꾼들의 발길이 이어지지만, 깊이 들어갈수록 버려진 사당과 끊어진 옛길만 남아 방향을 가늠하기 어렵다. 산중턱 깊숙한 곳에는 월하의 본부가 숨어 있으며, 안내 없이 찾아든 이들은 대개 같은 길을 맴돌다 돌아간다.</div>
+</div>
+</div>
+<div class="place-card">
 <div class="place-image"><img alt="월하" src="img/bg/22.png"/></div>
 <div class="place-info">
 <div class="place-title">◇ 월하</div>
@@ -28657,10 +28423,10 @@ html body .sanctuary-character-detail .character-detail-quote::before{color:#9bb
 </div></div></div>
 <div class="acc-item faction-sanctuary faction-content-panel" data-faction-panel="sanctuary">
 <button class="acc-head"><span class="acc-num">DLC</span><span class="acc-title">천계 아트레이아</span><span class="acc-chevron"></span></button>
-<div class="acc-body"><div class="acc-body-inner"><div class="faction-desc faction-lead-desc"><span class="faction-lead-mark">◇</span>구름바다 위로 백색 성도와 공중정원이 떠 있고, 성광의 하늘길로 도시들을 잇던 천족의 세계 아트레이아. 균열이 천공을 찢으며 성광이 오염되었고, 하늘길과 부유도시가 무너지며 문명과 생존 기반이 사라졌다. 지금은 빛을 잃은 신전과 부서진 공중회랑만이 허공에 남아 있다.</div>
-<div class="place-card"><div class="place-image"><img alt="침묵의 성역Ⅰ" src="img/bg/51.png"/></div><div class="place-info"><div class="place-title">◇ 침묵의 성역Ⅰ</div><div class="place-desc">멸망한 천계에 남은 봉인의 중심지. 무너진 백색 기둥과 아치 사이로 보랏빛 별무리가 흐르고, 거대한 십자형 광체와 겹겹의 빛고리가 제단 위에 떠 있다. 약 200년 전 오르비스로 번질 위기를 막고자 스스로 봉인한 아네트가 잠들어 있으며, 오랜 침식으로 봉인은 점차 약해지고 있다. 이곳을 알고 길을 안내하는 이는 마지막 천족 생존자 노스텔뿐이다.</div><div class="place-characters char-grid"><div class="char-card nostel-detail-trigger" data-character-detail="nostel"><div class="char-portrait"><img alt="노스텔" src="img/ch/101.png"/></div><div class="char-name">노스텔</div><div class="char-role">길잡이·<wbr>천족·<wbr>S</div></div><div class="char-card anette-detail-trigger" data-character-detail="anette"><div class="char-portrait"><img alt="ㅇAㄴNEㅌT" src="img/ch/102.png"/></div><div class="char-name">ㅇAㄴNEㅌT</div><div class="char-role">변이체·<wbr>엘프·<wbr>SSS+</div></div></div></div></div>
-<div class="place-card"><div class="place-image"><img alt="침묵의 성역Ⅱ" src="img/bg/52.png"/></div><div class="place-info"><div class="place-title">◇ 침묵의 성역Ⅱ</div><div class="place-desc">봉인 잔재가 끊어지며 드러나는 성역 중심부. 거대 광륜과 날개를 펼친 아네트의 완전 변이체가 창백한 육체에 청백색 마력을 두른다. 다중 광검과 깃털폭우가 생명과 마력을 지우며, 침입자를 제거 대상으로 인식한 공격이 끊이지 않는다.</div><div class="place-characters char-grid"><div class="char-card anette_phase2-detail-trigger" data-character-detail="anette_phase2"><div class="char-portrait"><img alt="ㅇㅏ네ㅌT" src="img/ch/103.png"/></div><div class="char-name">ㅇㅏ네ㅌT</div><div class="char-role">완전 변이체·<wbr>엘프·<wbr>EX</div></div></div></div></div>
-<div class="place-card"><div class="place-image"><img alt="침묵의 성역Ⅲ" src="img/bg/53.png"/></div><div class="place-info"><div class="place-title">◇ 침묵의 성역Ⅲ</div><div class="place-desc">금빛 입자가 흩날리는 마지막 교전의 무대. 금발·금안과 기억을 되찾은 아네트는 무너져가는 육체로 침식의 확산을 억누른다. 후대가 살아갈 세계를 지키기 위해 자신을 쓰러뜨리라 요구하며, 온화한 목소리에도 마지막을 향한 의지는 흔들리지 않는다.</div><div class="place-characters char-grid"><div class="char-card anette_phase3-detail-trigger" data-character-detail="anette_phase3"><div class="char-portrait"><img alt="아네트" src="img/ch/104.png"/></div><div class="char-name">아네트</div><div class="char-role">여명의 칠성·<wbr>엘프·<wbr>SSS</div></div></div></div></div>
+<div class="acc-body"><div class="acc-body-inner"><div class="faction-desc faction-lead-desc"><span class="faction-lead-mark">◇</span>구름바다 위 백색 성도와 공중정원이 떠 있고, 성광이 흐르는 하늘길로 도시들을 잇던 천족의 세계 아트레이아. 첨탑의 종소리와 빛의 수로가 일상을 채웠으나, 균열이 천공을 찢으며 성광의 흐름이 오염되었다. 하늘길은 끊어지고 부유도시들은 추락했으며, 구름바다마저 침식에 삼켜져 문명과 생존 기반이 붕괴했다. 지금은 빛을 잃은 신전과 부서진 공중회랑만 허공에 남아 있다. 그 폐허 너머의 침묵의 성역은 봉인이 유지되는 마지막 중심지이며, 노스텔만이 그곳으로 향하는 길을 알고 있다.</div>
+<div class="place-card"><div class="place-image"><img alt="침묵의 성역Ⅰ" src="img/bg/51.png"/></div><div class="place-info"><div class="place-title">◇ 침묵의 성역Ⅰ</div><div class="place-desc">무너진 백색 기둥과 아치 사이로 보랏빛 별무리가 흐르는 성역의 외곽. 끊어진 공중회랑과 버려진 천족 유적들이 봉인의 제단을 둘러싸고, 중앙에는 거대한 십자형 광체와 겹겹의 빛고리가 떠 있다. 오랜 침식으로 지형과 통로가 불안정해 눈앞의 길조차 그대로 믿기 어렵다. 고요한 길잡이 노스텔의 안내가, 멸망한 세계에 남은 접근로를 드러낸다.</div><div class="place-characters char-grid"><div class="char-card nostel-detail-trigger" data-character-detail="nostel"><div class="char-portrait"><img alt="노스텔" src="img/ch/101.png"/></div><div class="char-name">노스텔</div><div class="char-role">길잡이·<wbr>천족·<wbr>S</div></div><div class="char-card anette-detail-trigger" data-character-detail="anette"><div class="char-portrait"><img alt="ㅇAㄴNEㅌT" src="img/ch/102.png"/></div><div class="char-name">ㅇAㄴNEㅌT</div><div class="char-role">변이체·<wbr>엘프·<wbr>SSS+</div></div></div></div></div>
+<div class="place-card"><div class="place-image"><img alt="침묵의 성역Ⅱ" src="img/bg/52.png"/></div><div class="place-info"><div class="place-title">◇ 침묵의 성역Ⅱ</div><div class="place-desc">봉인 잔재가 끊어진 뒤 드러나는 성역 중심부. 이전까지 제단을 감싸던 빛의 경계가 무너지고, 거대한 광륜 아래로 청백색 마력이 번져간다. 쏟아지는 빛에 백색 기둥과 폐허의 윤곽이 뒤섞이며, 광검과 깃털폭우가 스친 자리에서는 생명과 마력이 소거된다. 성역을 지탱하던 봉인의 흔적은 이제 통제되지 않는 힘이 흘러넘치는 전장이 된다.</div><div class="place-characters char-grid"><div class="char-card anette_phase2-detail-trigger" data-character-detail="anette_phase2"><div class="char-portrait"><img alt="ㅇㅏ네ㅌT" src="img/ch/103.png"/></div><div class="char-name">ㅇㅏ네ㅌT</div><div class="char-role">완전 변이체·<wbr>엘프·<wbr>EX</div></div></div></div></div>
+<div class="place-card"><div class="place-image"><img alt="침묵의 성역Ⅲ" src="img/bg/53.png"/></div><div class="place-info"><div class="place-title">◇ 침묵의 성역Ⅲ</div><div class="place-desc">성역의 가장 안쪽, 금빛 입자가 고요히 흩날리는 마지막 교전의 무대. 무너진 회랑과 빛을 잃은 제단 사이로 남아 있는 성광이 옅게 흐른다. 앞선 파괴가 잦아든 듯 보이지만 침식은 아직 끝나지 않았고, 이곳의 평온 역시 남은 힘으로 간신히 붙들려 있다. 정화가 무너지면 성역은 다시 재앙의 근원이 된다.</div><div class="place-characters char-grid"><div class="char-card anette_phase3-detail-trigger" data-character-detail="anette_phase3"><div class="char-portrait"><img alt="아네트" src="img/ch/104.png"/></div><div class="char-name">아네트</div><div class="char-role">여명의 칠성·<wbr>엘프·<wbr>SSS</div></div></div></div></div>
 </div></div></div>
 </div>
 </div>
@@ -28915,22 +28681,25 @@ document.addEventListener("DOMContentLoaded", function () {
 <div aria-hidden="true" class="character-hover-detail sanctuary-character-detail" data-detail-popup="anette" id="characterDetail_anette">
 <div class="character-detail-art"><img alt="ㅇAㄴNEㅌT 상세 일러스트" src="img/at/102.png"/></div>
 <div class="character-detail-body"><div class="character-detail-head"><div><div class="character-detail-name">ㅇAㄴNEㅌT<span class="character-detail-meta">·女·???세</span></div><div class="character-detail-role">변이체</div></div><div class="character-detail-code">Y102</div></div>
-<div class="character-detail-note">여명의 칠성을 이끈 엘프 지휘관 아네트의 변이체로, 미스텔라와 로웰의 스승이었다. 약 200년 전 멸망한 아트레이아에서 오르비스로 번질 위기를 자기희생으로 차단하고 스스로 봉인했다. 그러나 오랜 침식으로 인간성을 잃어, 세상을 지키려던 의지는 위협 제거와 생명 소거를 구분하지 못하게 되었다. 무표정과 침묵 속에서 시선과 움직임으로만 반응하며, 제자를 알아보거나 인간성을 회복하지 못한다. 봉인은 점차 약해지고 있으며 그녀의 각성은 새로운 재앙을 뜻한다.</div><div class="character-detail-profile">인격 판독 불가</div>
+<div class="character-detail-note">균열 이전 알트가르드 마왕의 군세를 물리친 여명의 칠성의 엘프 지휘관 아네트가 침식된 모습이다. 과거 시간얽힘으로 고통받던 어린 미스텔라를 구해 제자로 거두었으나, 제자는 이후 시간 폭주로 먼 미래로 떠나 스승의 생사를 알지 못하게 되었다. 아네트는 아트레이아에서 오르비스로 번질 위기를 막고자 스스로 봉인했고, 오랜 세월 침식되면서 인간성을 잃었다. 세상을 지키려던 의지는 위협을 없애는 일과 생명을 지우는 일을 구분하지 못하며, 옛 제자를 알아보지 못한 채 시선과 움직임으로만 반응한다.</div><div class="character-detail-profile">인격 판독 불가</div>
 <div class="character-detail-ability"><strong>페일 제네시스</strong><p>가슴에서 검을 뽑아 참격의 궤적을 백색영역으로 바꾸고 생명과 술식을 침식한다. 시간과 공간마저 베어내며, 깃털을 무수한 광창으로 변환해 광역 관통·소거를 일으킨다.</p></div>
 <blockquote class="character-detail-quote">“⋯⋯”</blockquote>
 </div></div>
 <div aria-hidden="true" class="character-hover-detail sanctuary-character-detail" data-detail-popup="anette_phase2" id="characterDetail_anette_phase2">
 <div class="character-detail-art"><img alt="ㅇㅏ네ㅌT 상세 일러스트" src="img/at/103.png"/></div>
 <div class="character-detail-body"><div class="character-detail-head"><div><div class="character-detail-name">ㅇㅏ네ㅌT<span class="character-detail-meta">·女·???세</span></div><div class="character-detail-role">완전 변이체</div></div><div class="character-detail-code">Y103</div></div>
-<div class="character-detail-note">봉인 잔재가 끊어진 뒤 거대 광륜과 날개를 펼친 아네트의 완전 변이체다. 상대를 제거 대상으로 인식하며 침묵 속에서 공격을 지속한다. 호명이나 설득에도 공격을 멈추지 않고, 기억과 자아를 회복하거나 옛 제자를 알아보지 못한다.</div>
+<div class="character-detail-note">봉인이 끊어지며 억눌려 있던 침식이 드러난 완전 변이체다. 남아 있던 제약을 잃은 채 상대를 제거 대상으로 인식하고, 끊임없이 공격을 이어간다. 대화로 의사를 나누거나 경고를 보내지 않으며, 호명과 설득도 공격을 멈추게 하지 못한다. 과거의 관계나 익숙한 목소리는 잃어버린 기억에 닿지 않고, 그 움직임에는 인간적인 망설임이 남아 있지 않다.</div>
+<div class="character-detail-profile">인격 판독 불가</div>
 <div class="character-detail-ability"><strong>페일 제네시스</strong><p>다중 광검과 깃털폭우로 생명과 마력을 지우며, 광창과 영역소거로 제거 대상을 끊임없이 공격한다.</p></div>
 <blockquote class="character-detail-quote">“⋯⋯”</blockquote>
 </div></div>
 <div aria-hidden="true" class="character-hover-detail sanctuary-character-detail" data-detail-popup="anette_phase3" id="characterDetail_anette_phase3">
 <div class="character-detail-art"><img alt="아네트 상세 일러스트" src="img/at/104.png"/></div>
 <div class="character-detail-body"><div class="character-detail-head"><div><div class="character-detail-name">아네트<span class="character-detail-meta">·女·???세</span></div><div class="character-detail-role">여명의 칠성</div></div><div class="character-detail-code">Y104</div></div>
-<div class="character-detail-note">여명의 칠성을 이끈 지휘관이자 미스텔라와 로웰의 스승이다. 기억을 되찾은 뒤에도 육체의 소멸은 멈추지 않으며, 남은 힘으로 침식의 확산을 억누른다. 후대가 살아갈 세계를 위해 자신을 쓰러뜨리라 요구하고 마지막 교전에 임한다. 온화한 목소리에도 의지는 흔들리지 않으며, 감정의 흔들림은 정화의 실패와 성역의 재앙화를 뜻한다. 설득만으로 완치될 수 없고, 후대를 지키기 위한 최후를 피할 수 없다.</div>
+<div class="character-detail-note">금발·금안과 기억을 되찾은 아네트는 자신이 무엇으로 변했으며 지금 어떤 위험을 남기고 있는지 이해한다. 그러나 돌아온 자아가 붕괴하는 육체를 되돌리지는 못하고, 몸은 조금씩 금빛 입자로 흩어진다. 남은 힘으로 침식의 확산을 억누르며 후대를 위해 자신을 쓰러뜨리라 요구한다. 온화한 목소리에도 의지는 흔들리지 않는다. 감정에 휩쓸리면 정화가 실패할 수 있음을 알기에, 마지막 교전에서도 자신의 소멸을 피하려 하지 않는다.</div>
+<div class="character-detail-profile">인격 판독 불가</div>
 <div class="character-detail-ability"><strong>크로노 샌드스톰</strong><p>금빛 모래폭풍으로 영역 안의 시간 흐름을 비틀어 적의 움직임과 공격을 늦추고, 모래에 닿은 술식을 급격히 풍화시키는 능력.</p></div>
+<blockquote class="character-detail-quote">“⋯⋯”</blockquote>
 </div></div>
 <div aria-hidden="true" class="character-hover-detail" data-detail-popup="mula" id="characterDetail_mula">
 <div class="character-detail-art">
@@ -32290,123 +32059,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 </script>
-
-
-<script id="lr-entry-loader-script">
-(function () {
-  var loader = document.getElementById('lr-entry-loader');
-  var status = document.getElementById('lr-entry-status');
-  var fill = document.getElementById('lr-entry-track-fill');
-  var percent = document.getElementById('lr-entry-percent');
-  var quote = document.getElementById('lr-entry-quote');
-  if (!loader) return;
-
-  var startedAt = Date.now();
-  var minimumDisplay = 5200;
-  var holdAt98 = 900;
-  var current = 2;
-  var pageLoaded = document.readyState === 'complete';
-  var finalized = false;
-
-  function renderProgress(value) {
-    current = Math.max(current, Math.min(100, Math.round(value)));
-    if (fill) fill.style.width = current + '%';
-    if (percent) percent.textContent = current + '%';
-  }
-
-  renderProgress(2);
-
-  var quotes = [
-    '끝난 세계에도, 기록은 남는다.',
-    '사라진 이름은 기록 속에서 다시 숨을 쉰다.',
-    '그리고 우리는, 그 기록의 다음 장을 연다.'
-  ];
-  var quoteIndex = 0;
-  var quoteTimer = window.setInterval(function () {
-    if (!quote || finalized || quoteIndex >= quotes.length - 1) return;
-    quote.style.opacity = '0';
-    quote.style.transform = 'translateY(3px)';
-    window.setTimeout(function () {
-      if (finalized) return;
-      quoteIndex += 1;
-      quote.textContent = quotes[quoteIndex];
-      quote.style.opacity = '1';
-      quote.style.transform = 'translateY(0)';
-    }, 420);
-  }, 1800);
-
-  /*
-     실제 네트워크 바이트를 직접 측정하는 게 아니라,
-     최소 표시 시간 동안 2 → 98%가 자연스럽게 진행되는 연출용 게이지.
-     페이지 로딩이 먼저 끝나도 98%까지 계속 진행한다.
-  */
-  var progressTimer = window.setInterval(function () {
-    if (finalized || current >= 98) return;
-
-    var elapsed = Date.now() - startedAt;
-    var target = Math.min(98, 2 + (elapsed / minimumDisplay) * 96);
-
-    /* 아주 기계적으로 보이지 않도록 약간의 속도 차이만 부여 */
-    var gap = target - current;
-    if (gap > 0.2) {
-      var step = Math.max(1, Math.min(3, Math.ceil(gap * 0.34)));
-      renderProgress(Math.min(98, current + step));
-    }
-
-    tryFinalize();
-  }, 100);
-
-  function tryFinalize() {
-    if (finalized || !pageLoaded) return;
-
-    var elapsed = Date.now() - startedAt;
-    if (elapsed < minimumDisplay || current < 98) return;
-
-    finalized = true;
-    window.clearInterval(progressTimer);
-    window.clearInterval(quoteTimer);
-
-    /* 98%를 잠깐 보여준 뒤 100% */
-    window.setTimeout(function () {
-      renderProgress(100);
-
-      window.setTimeout(function () {
-        loader.classList.add('is-granted');
-        if (status) status.textContent = 'ACCESS GRANTED';
-
-        window.setTimeout(function () {
-          loader.classList.add('is-leaving');
-          document.documentElement.classList.remove('lr-loader-active');
-          document.body.classList.remove('lr-loading');
-
-          window.setTimeout(function () {
-            if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
-          }, 1000);
-        }, 650);
-      }, 300);
-    }, holdAt98);
-  }
-
-  if (!pageLoaded) {
-    window.addEventListener('load', function () {
-      pageLoaded = true;
-      tryFinalize();
-    }, { once: true });
-  }
-
-  /* 리소스 오류 등으로 load가 지나치게 지연되는 경우의 안전장치 */
-  window.setTimeout(function () {
-    pageLoaded = true;
-    if (current < 98) renderProgress(98);
-    tryFinalize();
-  }, 9000);
-})();
-</script>
-
-
-
-
-
 
 
 <style id="character-popup-unified-v5-final">
